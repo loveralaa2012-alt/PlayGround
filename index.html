@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#071322" />
+  <title>Madbouly Count Masters</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="Madbouly Count Masters game">
+    <canvas id="scene" aria-label="3D runner game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span><div><b>MADBOULY</b><small>COUNT MASTERS</small></div></div>
+      <div class="wallet"><span class="coin-icon">◆</span><span id="coin-total">0</span><button id="sound-toggle" aria-label="Toggle sound">♫</button></div>
+    </header>
+    <section class="hud" id="run-hud" hidden>
+      <div class="level-chip"><span>LEVEL</span><b id="level-label">01</b></div>
+      <div class="run-progress"><div class="progress-copy"><span id="stage-copy">GROW YOUR CROWD</span><b id="crowd-count">10</b></div><div class="progress-track"><i id="progress-fill"></i></div></div>
+      <div class="boost-chip"><span>⚡</span><b id="boost-label">+0</b></div>
+    </section>
+    <section class="screen menu-screen" id="menu-screen">
+      <div class="menu-content">
+        <div class="eyebrow"><i></i> THE CROWD RUNNER</div>
+        <h1>MADBOULY<br><em>COUNT MASTERS</em></h1>
+        <p class="tagline">GROW BIG. RUN WILD. TAKE THE THRONE.</p>
+        <div class="level-card"><span class="level-glyph">✦</span><div><small>YOUR NEXT RUN</small><b>LEVEL <span id="menu-level">01</span></b></div><div class="best-score">BEST <b id="best-level">—</b></div></div>
+        <div class="boost-card">
+          <div class="boost-info"><span class="boost-icon">♟</span><div><b>START CROWD BOOST</b><small>Bring a bigger crew to the run</small></div></div>
+          <div class="boost-controls"><button id="boost-minus" aria-label="Use fewer boosts">−</button><span><b id="boost-preview">0</b><small> / <span id="boost-cap">10</span></small></span><button id="boost-plus" aria-label="Add a boost">+</button></div>
+          <div class="boost-foot"><span>FREE STARTER BOOSTS <b id="free-boosts">3</b></span><span>◆ <b id="boost-cost">40</b> EACH</span></div>
+        </div>
+        <button class="primary-button" id="play-button"><span>START RUN</span><b>➜</b></button>
+        <div class="menu-note"><span>↔</span> SWIPE TO STEER <i>•</i> PICK THE BEST GATES</div>
+      </div>
+      <div class="menu-deco deco-a"></div><div class="menu-deco deco-b"></div>
+    </section>
+    <section class="screen result-screen" id="result-screen" hidden>
+      <div class="result-stamp" id="result-stamp">VICTORY</div>
+      <div class="result-brand">MADBOULY</div>
+      <h2 id="result-title">CROWD DOMINATED!</h2>
+      <p id="result-copy">Your crew conquered the arena.</p>
+      <div class="result-reward"><span>◆</span><div><small>RUN REWARD</small><b>+<span id="reward-count">0</span> COINS</b></div></div>
+      <div class="result-stats"><div><small>FINAL CREW</small><b id="final-crew">0</b></div><div><small>LEVEL</small><b id="result-level">01</b></div><div><small>BEST CREW</small><b id="result-best">0</b></div></div>
+      <button class="primary-button" id="continue-button"><span>CONTINUE</span><b>➜</b></button>
+      <button class="secondary-button" id="replay-button">↻ &nbsp; PLAY AGAIN</button>
+    </section>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="loading-screen" id="loading-screen"><div class="loading-logo">MADBOULY</div><div class="loading-sub">COUNT MASTERS</div><div class="loading-bar"><i></i></div><small>BUILDING YOUR CROWD...</small></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
